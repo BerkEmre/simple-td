@@ -1,0 +1,449 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/grid_manager.gd" id="2_grid"]
+[ext_resource type="Script" path="res://scripts/tower_button.gd" id="3_tbtn"]
+[ext_resource type="Script" path="res://scripts/action_button.gd" id="4_abtn"]
+[ext_resource type="Script" path="res://scripts/tower_info_card.gd" id="5_icard"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.00784314, 0.0235294, 0.0901961, 1)
+
+[node name="GridManager" type="Node2D" parent="."]
+position = Vector2(36, 156)
+script = ExtResource("2_grid")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Towers" type="Node2D" parent="Entities"]
+
+[node name="Enemies" type="Node2D" parent="Entities"]
+
+[node name="Projectiles" type="Node2D" parent="Entities"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="VBoxContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="StatsRow" type="HBoxContainer" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LivesLabel" type="Label" parent="UI/TopBar/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.972549, 0.443137, 0.443137, 1)
+theme_override_font_sizes/font_size = 24
+text = "Can: 20"
+
+[node name="GoldLabel" type="Label" parent="UI/TopBar/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 24
+text = "Altin: 100"
+horizontal_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="UI/TopBar/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 24
+text = "Dalga: 0"
+horizontal_alignment = 2
+
+[node name="ControlsRow" type="HBoxContainer" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartWaveButton" type="Button" parent="UI/TopBar/ControlsRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Dalga Baslat"
+
+[node name="AutoWaveButton" type="Button" parent="UI/TopBar/ControlsRow"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+text = "Oto: Kapali"
+
+[node name="SpeedButton" type="Button" parent="UI/TopBar/ControlsRow"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "1x"
+
+[node name="LangButton" type="Button" parent="UI/TopBar/ControlsRow"]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "LANG_SHORT"
+
+[node name="PauseButton" type="Button" parent="UI/TopBar/ControlsRow"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "||"
+
+[node name="StatusLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988235, 0.647059, 0.647059, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BottomBar" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -160.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BuildBar" type="ScrollContainer" parent="UI/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="Buttons" type="HBoxContainer" parent="UI/BottomBar/BuildBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="PulseButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="SniperButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="FrostButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="MinerButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="SmashButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="VoltButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="CryoButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="TitanButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="LaserButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="GatlingButton" type="Button" parent="UI/BottomBar/BuildBar/Buttons"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource("3_tbtn")
+
+[node name="InspectBar" type="HBoxContainer" parent="UI/BottomBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="InfoCard" type="Control" parent="UI/BottomBar/InspectBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+script = ExtResource("5_icard")
+
+[node name="TargetButton" type="Button" parent="UI/BottomBar/InspectBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.05
+script = ExtResource("4_abtn")
+
+[node name="UpgradeButton" type="Button" parent="UI/BottomBar/InspectBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_abtn")
+
+[node name="SellButton" type="Button" parent="UI/BottomBar/InspectBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+script = ExtResource("4_abtn")
+
+[node name="CloseButton" type="Button" parent="UI/BottomBar/InspectBar"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+script = ExtResource("4_abtn")
+
+[node name="GameOverPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -140.0
+offset_right = 240.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/GameOverPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.443137, 0.443137, 1)
+theme_override_font_sizes/font_size = 36
+text = "GAME_OVER"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="UI/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel/VBox"]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "PLAY_AGAIN"
+
+[node name="PauseOverlay" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="UI/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00784314, 0.0235294, 0.0901961, 0.82)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/PauseOverlay/CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="UI/PauseOverlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="UI/PauseOverlay/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="UI/PauseOverlay/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 28
+text = "PAUSE_TITLE"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI/PauseOverlay/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 18
+text = "PAUSE_HIGH_SCORE"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseOverlay/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PAUSE_RESUME"
+
+[node name="RestartButton" type="Button" parent="UI/PauseOverlay/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PAUSE_RESTART"
+
+[node name="MainMenuButton" type="Button" parent="UI/PauseOverlay/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PAUSE_MAIN_MENU"
+
+[node name="ConfirmOverlay" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="UI/ConfirmOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00784314, 0.0235294, 0.0901961, 0.84)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/ConfirmOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/ConfirmOverlay/CenterContainer"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="UI/ConfirmOverlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 24
+text = "CONFIRM"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.796078, 0.835294, 0.882353, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonsRow" type="HBoxContainer" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CancelButton" type="Button" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "CONFIRM_CANCEL"
+
+[node name="YesButton" type="Button" parent="UI/ConfirmOverlay/CenterContainer/Panel/Margin/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "CONFIRM_YES"

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tower.gd" id="1_tower"]
+
+[node name="Tower" type="Node2D"]
+z_index = 2
+script = ExtResource("1_tower")
+
+[node name="ShootPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+max_polyphony = 4
