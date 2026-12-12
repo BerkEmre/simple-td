@@ -27,7 +27,7 @@ AdManager="*res://scripts/ad_manager.gd"
 
 general/android/enabled=false
 general/ios/enabled=true
-general/ios/app_id="ca-app-pub-3940256099942544~1458002511"
+general/ios/app_id="ca-app-pub-3539552494760504~4387304582"
 
 [editor_plugins]
 

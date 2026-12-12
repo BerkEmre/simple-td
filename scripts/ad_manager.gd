@@ -1,10 +1,9 @@
 extends Node
 
 ## Manages AdMob initialization, UMP consent, interstitial ads, and rewarded ads.
-## Replace the test Ad Unit IDs below with your production iOS Ad Unit IDs before release.
 
-const IOS_INTERSTITIAL_AD_UNIT_ID := "ca-app-pub-3940256099942544/4411468910"
-const IOS_REWARDED_AD_UNIT_ID := "ca-app-pub-3940256099942544/1712485313"
+const IOS_INTERSTITIAL_AD_UNIT_ID := "ca-app-pub-3539552494760504/5612756348"
+const IOS_REWARDED_AD_UNIT_ID := "ca-app-pub-3539552494760504/7528152448"
 
 signal interstitial_ready_changed(is_ready: bool)
 signal rewarded_ready_changed(is_ready: bool)
