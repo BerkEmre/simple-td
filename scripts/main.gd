@@ -47,7 +47,9 @@ const OBSTACLE_CLEAR_COST := 30
 @onready var game_over_panel: PanelContainer = $UI/GameOverPanel
 @onready var game_over_title_label: Label = $UI/GameOverPanel/VBox/TitleLabel
 @onready var game_over_label: Label = $UI/GameOverPanel/VBox/SummaryLabel
+@onready var continue_ad_btn: Button = $UI/GameOverPanel/VBox/ContinueAdButton
 @onready var restart_btn: Button = $UI/GameOverPanel/VBox/RestartButton
+@onready var game_over_main_menu_btn: Button = $UI/GameOverPanel/VBox/MainMenuButton
 
 @onready var pause_overlay: Control = $UI/PauseOverlay
 @onready var pause_panel: PanelContainer = $UI/PauseOverlay/CenterContainer/Panel
@@ -70,6 +72,7 @@ var wave := 0
 var game_speed := 1.0
 var difficulty_scale := 1.0
 var is_game_over := false
+var has_used_continue_ad := false
 
 enum ConfirmAction { NONE, SELL, RESTART, MAIN_MENU }
 
@@ -144,7 +147,10 @@ func _ready() -> void:
 	upgrade_btn.pressed.connect(_on_upgrade_pressed)
 	sell_btn.pressed.connect(_on_sell_pressed)
 	close_inspect_btn.pressed.connect(_deselect_tower)
+	continue_ad_btn.pressed.connect(_on_continue_ad_pressed)
 	restart_btn.pressed.connect(_on_restart_pressed)
+	game_over_main_menu_btn.pressed.connect(_on_game_over_main_menu_pressed)
+	AdManager.rewarded_ready_changed.connect(_on_rewarded_ready_changed)
 	pause_resume_btn.pressed.connect(_on_pause_resume_pressed)
 	pause_restart_btn.pressed.connect(_on_pause_restart_pressed)
 	pause_main_menu_btn.pressed.connect(_on_pause_main_menu_pressed)
@@ -684,15 +690,76 @@ func _trigger_game_over() -> void:
 	Engine.time_scale = 1.0
 	game_over_title_label.text = tr("GAME_OVER")
 	game_over_label.text = tr("GAME_OVER_WAVE") % wave
+	continue_ad_btn.text = tr("CONTINUE_WATCH_AD")
+	continue_ad_btn.visible = not has_used_continue_ad
+	continue_ad_btn.disabled = not AdManager.is_rewarded_ready()
 	restart_btn.text = tr("PLAY_AGAIN")
+	restart_btn.disabled = false
+	game_over_main_menu_btn.text = tr("PAUSE_MAIN_MENU")
+	game_over_main_menu_btn.disabled = false
 	game_over_panel.visible = true
 	_refresh_hud()
 
 
+func _on_rewarded_ready_changed(is_ready: bool) -> void:
+	if is_game_over and not has_used_continue_ad:
+		continue_ad_btn.disabled = not is_ready
+
+
+func _on_continue_ad_pressed() -> void:
+	if has_used_continue_ad:
+		return
+	continue_ad_btn.disabled = true
+	restart_btn.disabled = true
+	game_over_main_menu_btn.disabled = true
+	AdManager.show_rewarded(_on_continue_reward_earned, _on_continue_ad_cancelled)
+
+
+func _on_continue_reward_earned() -> void:
+	has_used_continue_ad = true
+	is_game_over = false
+	lives = 20
+	wave_active = false
+	spawn_queue.clear()
+	for enemy in enemies_container.get_children():
+		enemy.queue_free()
+	if auto_wave:
+		auto_wave_timer = AUTO_WAVE_DELAY
+	game_over_panel.visible = false
+	_show_status(tr("STATUS_REVIVED"))
+	_refresh_hud()
+
+
+func _on_continue_ad_cancelled() -> void:
+	restart_btn.disabled = false
+	game_over_main_menu_btn.disabled = false
+	continue_ad_btn.disabled = not AdManager.is_rewarded_ready()
+
+
 func _on_restart_pressed() -> void:
-	get_tree().paused = false
-	Engine.time_scale = 1.0
-	get_tree().reload_current_scene()
+	continue_ad_btn.disabled = true
+	restart_btn.disabled = true
+	game_over_main_menu_btn.disabled = true
+	AdManager.show_interstitial(func() -> void:
+		if not is_inside_tree():
+			return
+		get_tree().paused = false
+		Engine.time_scale = 1.0
+		get_tree().reload_current_scene()
+	)
+
+
+func _on_game_over_main_menu_pressed() -> void:
+	continue_ad_btn.disabled = true
+	restart_btn.disabled = true
+	game_over_main_menu_btn.disabled = true
+	AdManager.show_interstitial(func() -> void:
+		if not is_inside_tree():
+			return
+		get_tree().paused = false
+		Engine.time_scale = 1.0
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	)
 
 
 func _on_pause_pressed() -> void:
@@ -820,7 +887,9 @@ func _on_locale_changed(_new_locale: String) -> void:
 	_refresh_hud()
 	_refresh_pause_menu()
 	game_over_title_label.text = tr("GAME_OVER")
+	continue_ad_btn.text = tr("CONTINUE_WATCH_AD")
 	restart_btn.text = tr("PLAY_AGAIN")
+	game_over_main_menu_btn.text = tr("PAUSE_MAIN_MENU")
 	if is_game_over:
 		game_over_label.text = tr("GAME_OVER_WAVE") % wave
 	for btn in build_buttons.values():

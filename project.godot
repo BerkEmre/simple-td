@@ -21,6 +21,17 @@ config/icon="res://icon.svg"
 [autoload]
 
 Localization="*res://scripts/localization.gd"
+AdManager="*res://scripts/ad_manager.gd"
+
+[admob]
+
+general/android/enabled=false
+general/ios/enabled=true
+general/ios/app_id="ca-app-pub-3940256099942544~1458002511"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
 
 [display]
 
